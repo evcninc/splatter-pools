@@ -1,0 +1,56 @@
+# Splatter Pools
+
+Clanker pools on Base only. Brand mascot: blue splatter (`assets/logo-blue.png`).
+Theme is white and blue only (EL, 26 Dec 2026): white background, royal
+blue `#304bea` from the logo, dark-blue text, light-blue tints. No other
+hues — even up/down and warning states use blue shades.
+
+- Data: public Clanker API (`clanker.world/api/tokens`, Base chainId 8453,
+  sorted by 24h volume, top 20) with liquidity, market cap, holders and
+  24h change from Clanker's own market data.
+- `api/pools.js` proxies Clanker server-side (its API sends no CORS
+  headers) and caches 30s. Deploy the folder to Vercel (Framework Preset:
+  Other) and the page loads live data from `/api/pools` automatically.
+- `preview.html` is identical to `index.html`; without a backend it shows
+  a clearly labelled snapshot of clanker.world top pools (26 Dec 2026).
+  The snapshot rows and totals are pre-rendered directly in the HTML
+  (26 Dec 2026 05:42 WIB), so data is visible even if JavaScript does
+  not run in the preview panel; live fetches then replace it and time
+  out after 5s. There is no "Loading…" placeholder anymore.
+- Every pool row shows the token logo (embedded thumbnails for the
+  snapshot top 20, live `img_url` for new entrants, initial-letter
+  fallback). Data auto-updates every 1 minute (countdown pill in the
+  toolbar, paused while the tab is hidden, manual Refresh resets the
+  timer; a failed auto-update keeps the last live data).
+- Search covers **all Clanker tokens on Base**, not just the top 20:
+  typing a name, symbol or address (debounced) calls
+  `/api/pools?q=…`, which proxies the Clanker API `q` parameter
+  (max 100 chars; exact/prefix symbol matches first, then 24h volume)
+  and returns `total` + up to 20 pools with the same logo / liquidity /
+  market cap / holders / Trade / Add LP row. Clear returns to the top
+  pools; the 1-minute auto-update refreshes the active search instead
+  of the top list. In the static preview (no backend, Clanker sends no
+  CORS) search can only filter the snapshot top 20 and the page says
+  so honestly; full search works once deployed. Fixed 26 Dec 2026
+  after EL reported token search did not work (it only filtered the
+  top 20 shown).
+- Features: search, sort (volume / liquidity / market cap / holders /
+  24h change), copy token address, totals, connect wallet (switches to
+  Base, adds the chain if missing), and a local-preview crew saved on
+  the device only.
+- Make a crew uses a custom overlay (not the native dialog element) with
+  its own standalone script, so it works inside sandboxed preview
+  panels; if storage is blocked there, the crew is kept in memory for
+  the session and the message says so (fixed 26 Dec 2026).
+- Trade buttons link to `clanker.world/clanker/<token>`. Every pool also
+  has a **＋ Add LP** button (added 26 Dec 2026): a Uniswap Base deep link
+  (`app.uniswap.org/positions/create/v3|v4`) prefilled with that exact
+  Clanker pool — paired token, fee tier, tick spacing 200 and, for v4, the
+  Clanker hook — so liquidity lands in the same pool, not a new one.
+  Pool parameters come from the Clanker API type: v3/clanker/proxy = v3
+  1% fee; clanker_v4 = v4 dynamic fee (8388608) with the V2 hook (the API
+  still reports v1 hook addresses; V2 verified by recomputing poolIds);
+  clanker_tax = v4 fee 0 with the tax hook. In Uniswap the user connects
+  their wallet, picks a range, enters both sides, approves and confirms.
+  Non-custodial; no funds move through Splatter. Managed liquidity
+  ("crew") is preview only until audited contracts exist.
