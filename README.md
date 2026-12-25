@@ -35,9 +35,22 @@ hues — even up/down and warning states use blue shades.
   after EL reported token search did not work (it only filtered the
   top 20 shown).
 - Features: search, sort (volume / liquidity / market cap / holders /
-  24h change), copy token address, totals, connect wallet (switches to
-  Base, adds the chain if missing), and a local-preview crew saved on
-  the device only.
+  24h change), copy token address, totals, connect wallet, and a
+  local-preview crew saved on the device only.
+- Connect wallet supports **all wallets** (EL, 26 Dec 2026): EIP-6963
+  multi-wallet discovery (MetaMask, OKX, Coinbase Wallet, Rabby, Phantom,
+  Trust, Bitget, Rainbow, Zerion, Brave, ...) plus legacy injected
+  providers (`window.ethereum` / `.providers[]`, `window.okxwallet`,
+  `window.phantom.ethereum`, ...), deduped by provider. Tapping Connect
+  wallet (nav or hero) opens a picker listing every detected wallet with
+  its icon; connecting uses that exact provider, switches/adds Base
+  (8453), remembers the wallet for silent reconnect, and the connected
+  view offers copy address, switch-to-Base and disconnect
+  (`wallet_revokePermissions` where supported). No wallet detected shows
+  install links + wallet-app-browser guidance. Non-custodial: connecting
+  only reads the address. Note: WalletConnect QR for a phone wallet from
+  a desktop browser is not wired (needs a WalletConnect project id);
+  opening the site inside a wallet app browser covers mobile.
 - Make a crew uses a custom overlay (not the native dialog element) with
   its own standalone script, so it works inside sandboxed preview
   panels; if storage is blocked there, the crew is kept in memory for
