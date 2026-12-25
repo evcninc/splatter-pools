@@ -74,11 +74,12 @@ hues — even up/down and warning states use blue shades.
   chosen by EL 26 Dec 2026; wire the real CA here only after EL
   launches and confirms it.
 
-- Professional polish (26 Dec 2026, EL): blue trust/top bar (live data, Base 8453,
-  non-custodial, 60s refresh), refined sticky header with text nav + primary
+- Professional polish (26 Dec 2026, EL): refined sticky header with text nav + primary
   Connect wallet, hero trust chips + mascot stat cards, stat cards with
   explanations, Market overview header with Live badge, panel toolbar,
   sticky table header with top-3 rank badges, Safety section
   (non-custodial / verify CA / fresh data), multi-column footer with
   Explore + Resources links and disclaimer, OG/theme meta. White + blue
   only throughout; all IDs, scripts and data logic unchanged.
+
+- Top bar removed (26 Dec 2026, EL): the blue "Live Clanker data / Base · Chain 8453 / Non-custodial / Auto-refresh every 60s" bar was deleted from index.html + preview.html (markup + CSS) for a cleaner professional header.
