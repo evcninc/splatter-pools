@@ -54,8 +54,9 @@ hues — even up/down and warning states use blue shades.
   their wallet, picks a range, enters both sides, approves and confirms.
   Non-custodial; no funds move through Splatter. Managed liquidity
   ("crew") is preview only until audited contracts exist.
-- Our Token section (added 26 Dec 2026, EL): Splatter token **Coming
-  Soon** on Base with the blue mascot logo, nav "Token" link, honest
-  copy — not launched yet, no official contract address, beware
-  imitations. No ticker/CA announced yet; wire the real CA here only
-  after EL launches and confirms it.
+- Our Token section (added 26 Dec 2026, EL): Splatter **$SPLAT**
+  **Coming Soon** on Base with the blue mascot logo, nav "Token" link,
+  hero "$SPLAT · Coming Soon" button, honest copy — not launched yet,
+  no official contract address, beware imitations. Ticker $SPLAT
+  chosen by EL 26 Dec 2026; wire the real CA here only after EL
+  launches and confirms it.
