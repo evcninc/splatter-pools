@@ -128,9 +128,11 @@ hues — even up/down and warning states use blue shades.
   refresh after a Splatter mint, and 60s auto-refresh while visible.
 
 - Per-menu pages (27 Dec 2026, EL): every menu is its own page instead
-  of one long scroll — Home (hero + totals), Pools, My Positions,
-  Token, and How it works (with the Safety section). Hash routing
-  (`#home`, `#pools`, `#positions`, `#token`, `#how`) so pages can be
+  of one long scroll — Home (hero + totals + the Clanker Pools table,
+  merged into one page), My Positions, Token, and How it works (with
+  the Safety section). Hash routing
+  (`#home`, `#positions`, `#token`, `#how`; legacy `#pools` opens Home
+  scrolled to the pool table) so pages can be
   bookmarked and survive refresh; the active menu is highlighted and
   the page title follows the menu. Header, Connect wallet, Make a
   crew, the Add LP panel and footer stay global, and pool/position
