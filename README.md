@@ -126,3 +126,14 @@ hues — even up/down and warning states use blue shades.
   connect/empty/partial-scan/error states (last good data kept on
   refresh failure), auto-load on wallet connect/account change,
   refresh after a Splatter mint, and 60s auto-refresh while visible.
+
+- Per-menu pages (27 Dec 2026, EL): every menu is its own page instead
+  of one long scroll — Home (hero + totals), Pools, My Positions,
+  Token, and How it works (with the Safety section). Hash routing
+  (`#home`, `#pools`, `#positions`, `#token`, `#how`) so pages can be
+  bookmarked and survive refresh; the active menu is highlighted and
+  the page title follows the menu. Header, Connect wallet, Make a
+  crew, the Add LP panel and footer stay global, and pool/position
+  data keep auto-refreshing in the background on every page. On
+  mobile the menu becomes a swipeable row under the header (it was
+  previously hidden below 860px).
