@@ -137,3 +137,15 @@ hues — even up/down and warning states use blue shades.
   data keep auto-refreshing in the background on every page. On
   mobile the menu becomes a swipeable row under the header (it was
   previously hidden below 860px).
+
+- Real price chart in My Positions (27 Dec 2026, EL): every position
+  card shows the exact pool's real OHLCV candles (1H / 24H / 7D) with
+  volume bars, the user's LP range drawn as a band, and the current
+  on-chain price as a dashed line, so in-range vs out-of-range is
+  visible at a glance. Data comes from GeckoTerminal's public on-chain
+  API for the position's pool (v3 pool address or v4 poolId),
+  denominated paired-per-primary to match the LP range labels, via
+  the cached `/api/chart` proxy (`api/chart.js`, edge cache 120s);
+  the static preview reads GeckoTerminal directly. Charts load lazily
+  as cards scroll into view, hover/touch reads out OHLC, and a pool
+  without chart data says so honestly — no example lines.
