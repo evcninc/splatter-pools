@@ -56,17 +56,31 @@ hues — even up/down and warning states use blue shades.
   panels; if storage is blocked there, the crew is kept in memory for
   the session and the message says so (fixed 26 Dec 2026).
 - Trade buttons link to `clanker.world/clanker/<token>`. Every pool also
-  has a **＋ Add LP** button (added 26 Dec 2026): a Uniswap Base deep link
-  (`app.uniswap.org/positions/create/v3|v4`) prefilled with that exact
-  Clanker pool — paired token, fee tier, tick spacing 200 and, for v4, the
-  Clanker hook — so liquidity lands in the same pool, not a new one.
+  has a **＋ Add LP** button. Since 27 Dec 2026 (EL) Add LP is fully
+  integrated inside Splatter — no redirect to Uniswap for the main flow.
+  The panel is wired into everything: the all-wallets picker (the exact
+  chosen wallet signs), top pools + full Clanker search rows, crew range
+  preference, live on-chain pool verification (v3 factory pool + slot0;
+  v4 poolId recomputed and checked against Clanker's `pool_address`, then
+  StateView slot0/liquidity), current price, range presets
+  (±10/25/50%, full, custom min/max), either-side amount entry with the
+  other side auto-quoted, balances + Max, slippage, pool-share estimate,
+  exact-amount approvals only (v3 position manager; v4 ERC20→Permit2 then
+  Permit2→PositionManager with 30-minute expiry), native-ETH handling
+  (v3 auto-wrap + refund; v4 wrap shortfall first; native-currency pools
+  send ETH + SWEEP), simulation (`eth_call`) before every signature,
+  mint into the exact Clanker pool via the official Uniswap v3
+  NonfungiblePositionManager `0x03a520b3…d34f1` / v4 PositionManager
+  `0x7C5f5A4b…9bDc` on Base, receipt waiting, position NFT id parsed from
+  logs, BaseScan link, and pool/balance refresh after success. A small
+  "Open this pool in Uniswap instead" fallback link remains in the panel.
   Pool parameters come from the Clanker API type: v3/clanker/proxy = v3
   1% fee; clanker_v4 = v4 dynamic fee (8388608) with the V2 hook (the API
   still reports v1 hook addresses; V2 verified by recomputing poolIds);
-  clanker_tax = v4 fee 0 with the tax hook. In Uniswap the user connects
-  their wallet, picks a range, enters both sides, approves and confirms.
-  Non-custodial; no funds move through Splatter. Managed liquidity
-  ("crew") is preview only until audited contracts exist.
+  clanker_tax = v4 fee 0 with the tax hook, paired native ETH / USDC /
+  other assets supported. Non-custodial; no funds move through Splatter.
+  Managed liquidity ("crew") is preview only until audited contracts
+  exist — the crew only presets the LP range.
 - Our Token section (added 26 Dec 2026, EL): Splatter **$SPLAT**
   **Coming Soon** on Base with the blue mascot logo, nav "Token" link,
   hero "$SPLAT · Coming Soon" button, honest copy — not launched yet,
