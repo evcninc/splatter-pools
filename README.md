@@ -104,3 +104,25 @@ hues — even up/down and warning states use blue shades.
 - Top bar removed (26 Dec 2026, EL): the blue "Live Clanker data / Base · Chain 8453 / Non-custodial / Auto-refresh every 60s" bar was deleted from index.html + preview.html (markup + CSS) for a cleaner professional header.
 
 - Official X (27 Dec 2026, EL): [@SplatterPools](https://x.com/SplatterPools) linked in the header nav (𝕏) and footer, plus `twitter:site` meta.
+
+- My Positions (27 Dec 2026, EL): nav + section after the pool table
+  showing the connected wallet's LP position NFTs live from Base, so a
+  position added through Splatter is visibly marked
+  **● Minted on Splatter** (mint record kept on this device; the NFT
+  itself stays in the user's wallet). Uniswap v3 positions are
+  discovered via ERC721Enumerable (`balanceOf` +
+  `tokenOfOwnerByIndex`) on the official v3 PositionManager; v4
+  positions (PositionManager is not enumerable) come from Splatter
+  mint records, imported NFT ids, and a bounded recent Transfer-log
+  scan to the wallet (240k blocks, 10k chunks), with manual import by
+  NFT id for older v4 positions. Every candidate is verified with
+  `ownerOf` before display. Cards show pair/logo, Clanker version when
+  the pool matches Clanker data (otherwise Uniswap v3/v4), NFT id,
+  in/out/full-range status with a range bar, current price, current
+  token amounts, uncollected fees (v3 read-only `collect` simulation;
+  v4 StateView fee-growth differential), price range, share of active
+  pool liquidity, Add LP again + Trade on Clanker for matched Clanker
+  pools, and a BaseScan NFT link. Summary counts, honest
+  connect/empty/partial-scan/error states (last good data kept on
+  refresh failure), auto-load on wallet connect/account change,
+  refresh after a Splatter mint, and 60s auto-refresh while visible.
