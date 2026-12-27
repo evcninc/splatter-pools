@@ -7,7 +7,9 @@
 // Returns liquidity,
 // market cap and holders from Clanker's own market data, plus the exact
 // Uniswap pool parameters (version, paired token, fee, tick spacing, hook)
-// so the page's Add LP button opens that same pool on Uniswap. Read-only.
+// plus Clanker's pool_address (v3 pool contract / v4 poolId), so the page's
+// integrated Add LP panel can verify and mint into that exact pool on Base
+// without redirecting to Uniswap. Read-only.
 
 // Clanker v4 pools actually run the V2 hooks; the API's extensions still
 // report the v1 hook addresses. Verified by recomputing poolIds:
@@ -59,6 +61,7 @@ export default async function handler(req, res) {
       return {
         name: t.name || '', symbol: t.symbol || '', token: t.contract_address,
         pair: t.pair || 'ETH', img: t.img_url || null, lp: lpFor(t),
+        poolAddress: t.pool_address || null,
         liq: m.liquidityUsd != null ? Number(m.liquidityUsd) : null,
         vol: m.volume24h != null ? Number(m.volume24h) : null,
         mcap: m.marketCap != null ? Number(m.marketCap) : null,
