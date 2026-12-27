@@ -22,6 +22,11 @@ hues — even up/down and warning states use blue shades.
   fallback). Data auto-updates every 1 minute (countdown pill in the
   toolbar, paused while the tab is hidden, manual Refresh resets the
   timer; a failed auto-update keeps the last live data).
+- Pool labels follow Clanker's own version (`clanker_tax` = Clanker
+  v5, `clanker_v4` = Clanker v4, `clanker_v3_1` = Clanker v3.1) in
+  the table pill and the Add LP panel, with the underlying Uniswap
+  v3/v4 pool shown as the sublabel. `/api/pools` passes `clankerType`
+  through from the Clanker API `type` field.
 - Search covers **all Clanker tokens on Base**, not just the top 20:
   typing a name, symbol or address (debounced) calls
   `/api/pools?q=…`, which proxies the Clanker API `q` parameter
