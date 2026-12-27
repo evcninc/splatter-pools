@@ -83,3 +83,5 @@ hues — even up/down and warning states use blue shades.
   only throughout; all IDs, scripts and data logic unchanged.
 
 - Top bar removed (26 Dec 2026, EL): the blue "Live Clanker data / Base · Chain 8453 / Non-custodial / Auto-refresh every 60s" bar was deleted from index.html + preview.html (markup + CSS) for a cleaner professional header.
+
+- Official X (27 Dec 2026, EL): [@SplatterPools](https://x.com/SplatterPools) linked in the header nav (𝕏) and footer, plus `twitter:site` meta.
