@@ -327,6 +327,20 @@ th:nth-child(1){width:46px}th:nth-child(3){width:106px}th:nth-child(4){width:98p
 .posRangeBar em{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--blue);transform:translate(-50%,-50%);box-shadow:0 3px 10px rgba(48,75,234,.35)}
 .posRangeLabels{display:flex;justify-content:space-between;gap:10px;margin-top:8px;color:var(--muted);font-size:11.5px;font-weight:750;font-variant-numeric:tabular-nums}
 .posRangeLabels b{color:var(--text);text-align:center}
+.posChart{margin-top:14px;border:1px solid #e3e9ff;background:linear-gradient(180deg,#fbfcff,#f4f7ff);border-radius:16px;padding:12px}
+.posChartHead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.posChartHead b{font-size:13px}
+.posChartHead small{display:block;margin-top:2px;color:var(--muted);font-size:11px;font-weight:700}
+.posChartRanges{display:flex;gap:5px}
+.posChartRanges button{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:999px;padding:5px 10px;font:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+.posChartRanges button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.posChartBody{margin-top:8px;min-height:150px}
+.posChartBody svg{display:block;width:100%;height:auto}
+.posChartMsg{display:grid;place-items:center;min-height:150px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.55;padding:12px}
+.posChartReadout{margin-top:7px;color:var(--muted);font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.posChartLegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:5px;color:var(--muted);font-size:11px;font-weight:800}
+.posChartLegend i{display:inline-block;width:18px;height:8px;border-radius:3px;background:#dbe4ff;vertical-align:middle;margin-right:5px}
+.posChartLegend em{display:inline-block;width:18px;border-top:2px dashed var(--blue);vertical-align:middle;margin-right:5px}
 .posFacts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
 .posFact{background:#f7f9ff;border:1px solid #e3e9ff;border-radius:14px;padding:10px 12px;min-width:0}
 .posFact span{display:block;color:var(--muted);font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
@@ -397,7 +411,7 @@ nav a.active:hover{background:var(--blue2);color:#fff}
 <p class="note warn" id="status" aria-live="polite">Clanker pools · snapshot 26 Dec 2026 05:42 WIB · updating live data…</p></section>
 
 <section id="positions" class="page" data-page="positions"><div class="sec-head"><div><p class="eyebrow">Your wallet</p><h2>My Positions</h2></div><span class="livebadge"><span class="dot"></span>Live · Base</span></div>
-<p class="muted">Your LP position NFTs, read live from Base. Positions minted here are marked <b>● Minted on Splatter</b> and appear automatically. Uniswap v3 positions are found from your connected wallet; v4 positions are found from Splatter mints, recent on-chain transfers to your wallet, or by importing the NFT id below. Splatter never holds your position — the NFT stays in your wallet.</p>
+<p class="muted">Your LP position NFTs, read live from Base. Positions minted here are marked <b>● Minted on Splatter</b> and appear automatically. Uniswap v3 positions are found from your connected wallet; v4 positions are found from Splatter mints, recent on-chain transfers to your wallet, or by importing the NFT id below. Each card shows the pool's real price chart with your LP range band and the current price. Splatter never holds your position — the NFT stays in your wallet.</p>
 <div class="posPanel">
 <div class="posTop">
 <div class="posSummary" aria-label="Position summary">
@@ -423,7 +437,7 @@ nav a.active:hover{background:var(--blue2);color:#fff}
 <div class="steps">
 <div class="step"><span class="stepnum">1</span><b>Compare the pools</b><p>Every row is a live Clanker pool on Base with its liquidity, market cap, 24h volume and holders. Search any Clanker token by name, symbol or address, or sort to find the one you want.</p></div>
 <div class="step"><span class="stepnum">2</span><b>Verify the address</b><p>Copy the token address from the row and check it matches the token page before trading. Always verify — copycat tokens exist.</p></div>
-<div class="step"><span class="stepnum">3</span><b>Trade or add LP</b><p><b>Trade on Clanker</b> opens the token on clanker.world. <b>＋ Add LP</b> opens the integrated Splatter LP panel for that exact pool (pair, fee tier and hook verified on-chain) — connect your wallet here, pick a price range, enter either side and the other fills automatically, approve exact amounts, review the simulation, then confirm. The LP position NFT goes straight to your wallet. It then appears in <b>My Positions</b> marked <b>● Minted on Splatter</b>, with live range, amounts and uncollected fees. Splatter never holds your funds; everything is signed in your own wallet. LP can lose value versus holding (impermanent loss), especially out of range.</p></div>
+<div class="step"><span class="stepnum">3</span><b>Trade or add LP</b><p><b>Trade on Clanker</b> opens the token on clanker.world. <b>＋ Add LP</b> opens the integrated Splatter LP panel for that exact pool (pair, fee tier and hook verified on-chain) — connect your wallet here, pick a price range, enter either side and the other fills automatically, approve exact amounts, review the simulation, then confirm. The LP position NFT goes straight to your wallet. It then appears in <b>My Positions</b> marked <b>● Minted on Splatter</b>, with a real price chart, live range, amounts and uncollected fees. Splatter never holds your funds; everything is signed in your own wallet. LP can lose value versus holding (impermanent loss), especially out of range.</p></div>
 </div>
 <p class="note">Crews are a local preview for now: your crew name and strategy are saved on this device only, and no funds move. Managed liquidity will only launch with audited contracts.</p>
 </section>
@@ -1875,7 +1889,8 @@ document.addEventListener('splatter:wallet',function(){
    Amounts/fees are read live from Base; nothing is custodied. */
 var POS_STORE_KEY='splatterPositionsV1';
 var posMemoryStore=null;
-var posState={account:null,loading:false,seq:0,positions:[],loadedAt:0,timer:null,scanNote:''};
+var posState={account:null,loading:false,seq:0,positions:[],loadedAt:0,timer:null,scanNote:'',chartRanges:{}};
+var posChartCache={},posChartObserver=null;
 var posMetaCache={},posClankerCache={},posPoolCache={},posFactoryCache={};
 var POS_KNOWN={
  '0x4200000000000000000000000000000000000006':'WETH',
@@ -2232,6 +2247,243 @@ function posLoadV4(tokenId,account,record){
   });
  });
 }
+
+/* Real price chart per position: GeckoTerminal OHLCV for the position's
+   exact pool, denominated paired-per-primary so the LP range band and the
+   current on-chain price sit on the same scale. Loaded lazily per card. */
+function posChartKey(p){return p.version+'-'+p.tokenId}
+function posChartRange(p){return posState.chartRanges[posChartKey(p)]||'24H'}
+function posChartHtml(p,i){
+ var range=posChartRange(p);
+ function btn(r){
+  return '<button type="button" data-chart-pos="'+i+'" data-chart-range="'+r+
+   '" aria-pressed="'+(range===r?'true':'false')+'">'+r+'</button>';
+ }
+ return '<div class="posChart" data-pos-chart="'+i+'">'+
+  '<div class="posChartHead"><div><b>Price chart</b><small>'+
+  esc(p.pairedMeta.symbol)+' per '+esc(p.primaryMeta.symbol)+
+  ' · real pool candles · GeckoTerminal</small></div>'+
+  '<div class="posChartRanges" role="group" aria-label="Chart timeframe">'+
+  btn('1H')+btn('24H')+btn('7D')+'</div></div>'+
+  '<div class="posChartBody" data-chart-body>'+
+  '<div class="posChartMsg">Loading real pool chart…</div></div>'+
+  '<div class="posChartReadout" data-chart-readout>'+
+  (p.fullRange?'Full-range position — the whole chart is your range.':
+   'Your LP range: '+esc(fmtPrice(p.priceMin))+' – '+esc(fmtPrice(p.priceMax))+
+   ' '+esc(p.pairedMeta.symbol)+' per '+esc(p.primaryMeta.symbol)+'.')+
+  '</div><div class="posChartLegend"><span><i></i>LP range band</span>'+
+  '<span><em></em>Current price</span><span>Bars: volume</span></div></div>';
+}
+function posChartFetch(p,range){
+ var pool=String(p.poolAddress||'').toLowerCase();
+ var token=String(p.primary||'').toLowerCase();
+ if(!/^0x[0-9a-f]{40}([0-9a-f]{24})?$/.test(pool)||
+    !/^0x[0-9a-f]{40}$/.test(token)||isZero(token))
+  return Promise.reject(new Error('chart unavailable'));
+ var key=pool+'|'+token+'|'+range,hit=posChartCache[key];
+ if(hit&&Date.now()-hit.at<110000)return hit.promise;
+ var cfg={'1H':['minute','1','60'],'24H':['minute','15','96'],
+  '7D':['hour','4','42']}[range];
+ var promise=fetch('/api/chart?pool='+encodeURIComponent(pool)+
+  '&token='+encodeURIComponent(token)+'&range='+encodeURIComponent(range),
+  {cache:'no-store'})
+ .then(function(r){
+  if(!r.ok)throw new Error('chart api '+r.status);
+  return r.json();
+ })
+ .then(function(j){
+  if(!j||!Array.isArray(j.candles)||!j.candles.length)
+   throw new Error('chart unavailable');
+  return j.candles;
+ })
+ .catch(function(){
+  /* Static preview has no /api — read GeckoTerminal directly. */
+  return fetch('https://api.geckoterminal.com/api/v2/networks/base/pools/'+
+   pool+'/ohlcv/'+cfg[0]+'?aggregate='+cfg[1]+'&limit='+cfg[2]+
+   '&currency=token&token='+token+'&include_empty_intervals=true',
+   {headers:{accept:'application/json;version=20230302'}})
+  .then(function(r){
+   if(!r.ok)throw new Error('chart unavailable');
+   return r.json();
+  })
+  .then(function(j){
+   var list=(j.data&&j.data.attributes&&j.data.attributes.ohlcv_list)||[];
+   var candles=list.filter(function(c){
+    return Array.isArray(c)&&Number(c[0])>0&&Number(c[4])>0;
+   }).map(function(c){
+    return{t:Number(c[0]),o:Number(c[1]),h:Number(c[2]),l:Number(c[3]),
+     c:Number(c[4]),v:Number(c[5])||0};
+   }).sort(function(a,b){return a.t-b.t});
+   if(!candles.length)throw new Error('chart unavailable');
+   return candles;
+  });
+ });
+ posChartCache[key]={at:Date.now(),promise:promise};
+ promise.catch(function(){delete posChartCache[key]});
+ return promise;
+}
+function posChartTime(t,range){
+ var d=new Date(t*1000);
+ if(range==='7D')
+  return d.toLocaleDateString('en',{month:'short',day:'numeric'});
+ return d.toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit',hour12:false});
+}
+function posChartDraw(el,p,candles,range){
+ var body=el.querySelector('[data-chart-body]');
+ var readout=el.querySelector('[data-chart-readout]');
+ if(!body||!candles.length)return;
+ var W=640,H=232,padL=6,padR=108,padT=12,padB=24,volH=32;
+ var plotW=W-padL-padR,plotH=H-padT-padB-volH;
+ var lo=Infinity,hi=0,maxV=0;
+ candles.forEach(function(c){
+  if(c.l>0)lo=Math.min(lo,c.l);
+  hi=Math.max(hi,c.h,c.c);
+  maxV=Math.max(maxV,c.v||0);
+ });
+ if(p.price>0){lo=Math.min(lo,p.price);hi=Math.max(hi,p.price)}
+ var hasBand=!p.fullRange&&p.priceMin>0&&p.priceMax>p.priceMin;
+ if(hasBand){
+  /* Include the band, but never let a far-away range flatten the candles. */
+  lo=Math.min(lo,Math.max(p.priceMin,lo/100));
+  hi=Math.max(hi,Math.min(p.priceMax,hi*100));
+ }
+ if(!(lo>0)||!(hi>lo)){lo=hi/2||1;hi=hi*2||2}
+ var logLo=Math.log(lo),logHi=Math.log(hi);
+ function y(v){
+  v=Math.max(lo,Math.min(hi,v));
+  return padT+(logHi-Math.log(v))/(logHi-logLo)*plotH;
+ }
+ var step=plotW/candles.length;
+ function x(i){return padL+step*(i+.5)}
+ var out=[];
+ out.push('<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+
+  esc(p.primaryMeta.symbol)+' price chart, '+range+', with LP range band">');
+ for(var g=0;g<=4;g++){
+  var gv=Math.exp(logLo+(logHi-logLo)*g/4),gy=y(gv);
+  out.push('<line x1="'+padL+'" x2="'+(padL+plotW)+'" y1="'+gy.toFixed(1)+
+   '" y2="'+gy.toFixed(1)+'" stroke="#e3e9ff" stroke-width="1"/>');
+  if(!(p.price>0&&Math.abs(gy-y(p.price))<11))
+   out.push('<text x="'+(padL+plotW+6)+'" y="'+(gy+4).toFixed(1)+
+    '" font-size="10.5" font-weight="700" fill="#5b6b9e">'+
+    esc(fmtPrice(gv))+'</text>');
+ }
+ if(hasBand){
+  var bandTop=y(p.priceMax),bandBot=y(p.priceMin);
+  out.push('<rect x="'+padL+'" y="'+bandTop.toFixed(1)+'" width="'+plotW+
+   '" height="'+Math.max(2,bandBot-bandTop).toFixed(1)+
+   '" fill="#dbe4ff" opacity="0.65"/>');
+  [bandTop,bandBot].forEach(function(by){
+   out.push('<line x1="'+padL+'" x2="'+(padL+plotW)+'" y1="'+by.toFixed(1)+
+    '" y2="'+by.toFixed(1)+'" stroke="#7d92ff" stroke-width="1.4" '+
+    'stroke-dasharray="5 4"/>');
+  });
+  out.push('<text x="'+(padL+5)+'" y="'+(bandTop+13).toFixed(1)+
+   '" font-size="10.5" font-weight="900" fill="#2440d8">LP range</text>');
+ }
+ var volTop=padT+plotH+4;
+ candles.forEach(function(c,i){
+  var cx=x(i),bw=Math.max(2,Math.min(10,step*.62));
+  if(maxV>0&&c.v>0){
+   var vh=Math.max(1,(c.v/maxV)*(volH-4));
+   out.push('<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+(volTop+volH-vh).toFixed(1)+
+    '" width="'+bw.toFixed(1)+'" height="'+vh.toFixed(1)+
+    '" fill="#b9c6ff" opacity="0.75"/>');
+  }
+  var up=c.c>=c.o;
+  out.push('<line x1="'+cx.toFixed(1)+'" x2="'+cx.toFixed(1)+'" y1="'+
+   y(c.h).toFixed(1)+'" y2="'+y(c.l).toFixed(1)+
+   '" stroke="'+(up?'#304bea':'#7d92ff')+'" stroke-width="1.4"/>');
+  var yO=y(c.o),yC=y(c.c);
+  out.push('<rect x="'+(cx-bw/2).toFixed(1)+'" y="'+Math.min(yO,yC).toFixed(1)+
+   '" width="'+bw.toFixed(1)+'" height="'+Math.max(1.6,Math.abs(yC-yO)).toFixed(1)+
+   '" fill="'+(up?'#304bea':'#ffffff')+'" stroke="'+(up?'#304bea':'#7d92ff')+
+   '" stroke-width="1.2"><title>'+
+   esc(posChartTime(c.t,range)+' · O '+fmtPrice(c.o)+' · H '+fmtPrice(c.h)+
+    ' · L '+fmtPrice(c.l)+' · C '+fmtPrice(c.c))+'</title></rect>');
+ });
+ if(p.price>0){
+  var py=y(p.price);
+  out.push('<line x1="'+padL+'" x2="'+(padL+plotW)+'" y1="'+py.toFixed(1)+
+   '" y2="'+py.toFixed(1)+'" stroke="#304bea" stroke-width="1.8" '+
+   'stroke-dasharray="7 4"/>');
+  out.push('<text x="'+(padL+plotW+6)+'" y="'+(py+4).toFixed(1)+
+   '" font-size="11" font-weight="900" fill="#304bea">Now</text>');
+ }
+ out.push('<line class="posCross" x1="-10" x2="-10" y1="'+padT+'" y2="'+
+  (padT+plotH)+'" stroke="#304bea" stroke-width="1" opacity="0.45"/>');
+ [0,Math.floor((candles.length-1)/2),candles.length-1].forEach(function(i,idx){
+  var anchor=idx===0?'start':idx===2?'end':'middle';
+  out.push('<text x="'+x(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="'+anchor+
+   '" font-size="10.5" font-weight="700" fill="#5b6b9e">'+
+   esc(posChartTime(candles[i].t,range))+'</text>');
+ });
+ out.push('</svg>');
+ body.innerHTML=out.join('');
+ function show(c){
+  if(!readout)return;
+  readout.textContent=posChartTime(c.t,range)+' · O '+fmtPrice(c.o)+
+   ' · H '+fmtPrice(c.h)+' · L '+fmtPrice(c.l)+' · C '+fmtPrice(c.c)+
+   ' '+p.pairedMeta.symbol+' per '+p.primaryMeta.symbol+
+   (hasBand?' · LP range '+fmtPrice(p.priceMin)+' – '+fmtPrice(p.priceMax):'');
+ }
+ show(candles[candles.length-1]);
+ var svg=body.querySelector('svg'),cross=body.querySelector('.posCross');
+ if(svg){
+  svg.addEventListener('pointermove',function(e){
+   var r=svg.getBoundingClientRect();
+   if(!r.width)return;
+   var vx=(e.clientX-r.left)/r.width*W;
+   var i=Math.max(0,Math.min(candles.length-1,
+    Math.floor((vx-padL)/step)));
+   if(cross){cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i))}
+   show(candles[i]);
+  });
+  svg.addEventListener('pointerleave',function(){
+   if(cross){cross.setAttribute('x1',-10);cross.setAttribute('x2',-10)}
+   show(candles[candles.length-1]);
+  });
+ }
+}
+function posChartLoad(el){
+ var p=posState.positions[Number(el.getAttribute('data-pos-chart'))];
+ if(!p)return;
+ var range=posChartRange(p);
+ var loadKey=posChartKey(p)+'|'+range;
+ if(el.getAttribute('data-chart-loaded')===loadKey)return;
+ el.setAttribute('data-chart-loaded',loadKey);
+ var body=el.querySelector('[data-chart-body]');
+ if(body)body.innerHTML='<div class="posChartMsg">Loading real pool chart…</div>';
+ posChartFetch(p,range).then(function(candles){
+  if(el.getAttribute('data-chart-loaded')!==loadKey)return;
+  posChartDraw(el,p,candles,range);
+ }).catch(function(){
+  if(el.getAttribute('data-chart-loaded')!==loadKey)return;
+  el.removeAttribute('data-chart-loaded');
+  if(body)body.innerHTML='<div class="posChartMsg">Chart data unavailable '+
+   'for this pool right now.<br>Your position, range and fees above are '+
+   'still read live from Base.</div>';
+ });
+}
+function posInitCharts(){
+ var els=Array.prototype.slice.call(
+  document.querySelectorAll('[data-pos-chart]'));
+ if(posChartObserver)posChartObserver.disconnect();
+ if(!els.length)return;
+ if('IntersectionObserver' in window){
+  posChartObserver=new IntersectionObserver(function(entries){
+   entries.forEach(function(en){
+    if(en.isIntersecting){
+     posChartObserver.unobserve(en.target);
+     posChartLoad(en.target);
+    }
+   });
+  },{rootMargin:'320px'});
+  els.forEach(function(el){posChartObserver.observe(el)});
+ }else{
+  els.forEach(posChartLoad);
+ }
+}
+
 function posRenderEmpty(title,text,connect){
  $('posGrid').innerHTML='<div class="posEmpty"><b>'+esc(title)+'</b><p>'+
   esc(text)+'</p>'+(connect
@@ -2291,6 +2543,7 @@ function posRender(positions){
    esc(p.fullRange?'0':fmtPrice(p.priceMin))+'</span><b>Now '+esc(fmtPrice(p.price))+' '+
    esc(p.pairedMeta.symbol)+' / '+esc(p.primaryMeta.symbol)+'</b><span>'+
    esc(p.fullRange?'∞':fmtPrice(p.priceMax))+'</span></div></div>'+
+   posChartHtml(p,i)+
    '<div class="posFacts">'+
    '<div class="posFact"><span>Current amounts</span><b>'+
    esc(posFmtAmt(amtPrimary,p.primaryMeta.decimals)+' '+p.primaryMeta.symbol+
@@ -2316,6 +2569,7 @@ function posRender(positions){
    esc(manager)+'/'+esc(p.tokenId)+'">NFT on BaseScan ↗</a>'+
    '</div></article>';
  }).join('');
+ posInitCharts();
 }
 function posSetStatus(text,warn){
  var el=$('posStatus');if(!el)return;
@@ -2475,6 +2729,24 @@ document.addEventListener('click',function(e){
   closeLp();
   if(window.SplatterRouter)window.SplatterRouter.go('positions');else location.hash='positions';
   loadPositions(true);return;
+ }
+ var cb=e.target.closest?e.target.closest('[data-chart-range]'):null;
+ if(cb){
+  var cp=posState.positions[Number(cb.getAttribute('data-chart-pos'))];
+  if(cp){
+   posState.chartRanges[posChartKey(cp)]=cb.getAttribute('data-chart-range');
+   var card=cb.closest('[data-pos-chart]');
+   if(card){
+    Array.prototype.forEach.call(
+     card.querySelectorAll('[data-chart-range]'),function(x){
+      x.setAttribute('aria-pressed',
+       x.getAttribute('data-chart-range')===posChartRange(cp)?'true':'false');
+     });
+    card.removeAttribute('data-chart-loaded');
+    posChartLoad(card);
+   }
+  }
+  return;
  }
  var b=e.target.closest?e.target.closest('[data-pos-add]'):null;
  if(b){
