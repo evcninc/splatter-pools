@@ -60,7 +60,7 @@ export default async function handler(req, res) {
       const m = (t.related && t.related.market) || {};
       return {
         name: t.name || '', symbol: t.symbol || '', token: t.contract_address,
-        pair: t.pair || 'ETH', img: t.img_url || null, lp: lpFor(t),
+        pair: t.pair || 'ETH', img: t.img_url || null, lp: lpFor(t), clankerType: t.type || null,
         poolAddress: t.pool_address || null,
         liq: m.liquidityUsd != null ? Number(m.liquidityUsd) : null,
         vol: m.volume24h != null ? Number(m.volume24h) : null,
