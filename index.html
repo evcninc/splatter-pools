@@ -736,7 +736,7 @@ function render(){
  <td><div class="poolcell">${(LOGOS[p.token.toLowerCase()]||p.img)?`<img class="poollogo" src="${esc(LOGOS[p.token.toLowerCase()]||p.img)}" alt="${esc(p.symbol)} logo" loading="eager" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=avatar>${esc((p.symbol||'?').slice(0,1).toUpperCase())}</span>'">`:`<span class="avatar">${esc((p.symbol||'?').slice(0,1).toUpperCase())}</span>`}
  <div><div class="pair">${esc(p.symbol)} / ${esc(p.pair)}</div>
  <div class="addr">${esc(p.name)} · ${esc(p.token.slice(0,6))}…${esc(p.token.slice(-4))}<button class="copy" type="button" data-copy="${esc(p.token)}" title="Copy token address">Copy CA</button></div></div></div></td>
- <td><span class="pill">Clanker</span></td>
+ <td><span class="pill">${clankerLabel(p)}</span></td>
  <td class="num">${money(p.liq)}</td><td class="num">${money(p.mcap)}</td><td class="num">${money(p.vol)}</td><td class="num">${num(p.holders)}</td>
  <td class="num ${p.chg>=0?'up':'down'}">${p.chg==null||!isFinite(p.chg)?'—':(p.chg>=0?'+':'')+p.chg.toFixed(1)+'%'}</td>
  <td><div class="actions"><a target="_blank" rel="noopener" href="https://www.clanker.world/clanker/${esc(p.token)}">Trade on Clanker ↗</a>${p.lp?`<button class="lpbtn" type="button" data-add-lp="${i}" title="Add liquidity directly on Splatter to this exact Clanker pool">＋ Add LP</button>`:''}</div></td></tr>`).join('')
@@ -763,8 +763,10 @@ function lpFor(t){const ext=t.extensions||{};
  if(t.type==='clanker_v4'){const h=(ext.fees||{}).hook_address||null;
   return{version:'v4',paired,feeAmount:8388608,tickSpacing:200,isDynamic:true,hook:HOOK_V2[(h||'').toLowerCase()]||h}}
  return{version:'v3',paired,feeAmount:10000,tickSpacing:200,isDynamic:false,hook:null}}
+function clankerLabel(p){const type=p.clankerType||((p.lp&&p.lp.version==='v4')?(p.lp.feeAmount===0?'clanker_tax':'clanker_v4'):'clanker_v3');
+ return type==='clanker_tax'?'Clanker v5':type==='clanker_v4'?'Clanker v4':type==='clanker_v3_1'?'Clanker v3.1':'Clanker v3'}
 function mapClanker(t){const m=(t.related&&t.related.market)||{};
- return{name:t.name||'',symbol:t.symbol||'',token:t.contract_address,pair:t.pair||'ETH',img:t.img_url||null,lp:lpFor(t),poolAddress:t.pool_address||null,
+ return{name:t.name||'',symbol:t.symbol||'',token:t.contract_address,pair:t.pair||'ETH',img:t.img_url||null,lp:lpFor(t),clankerType:t.type||null,poolAddress:t.pool_address||null,
  liq:m.liquidityUsd??null,vol:m.volume24h??null,mcap:m.marketCap??null,holders:m.holders??null,chg:m.priceChangePercent24h??null}}
 function setStatus(text,warn){const s=$('status');s.textContent=text;s.className='note'+(warn?' warn':'')}
 function setTopStatus(text,warn){topStatus=[text,warn];if(!currentQuery())setStatus(text,warn)}
@@ -1150,7 +1152,7 @@ function loadPoolState(pool,account){
  var token=pool.token,paired=lp.paired||WETH;
  var c0=BigInt(token)<BigInt(paired)?token:paired;
  var c1=c0===token?paired:token;
- var base={pool:pool,version:lp.version,fee:Number(lp.feeAmount),tickSpacing:Number(lp.tickSpacing||200),
+ var base={pool:pool,clankerType:pool.clankerType||(lp.version==='v4'?(Number(lp.feeAmount)===0?'clanker_tax':'clanker_v4'):'clanker_v3'),version:lp.version,fee:Number(lp.feeAmount),tickSpacing:Number(lp.tickSpacing||200),
   hook:lp.hook||ZERO,token:token,paired:paired,c0:c0,c1:c1,
   nativeCurrency:isZero(c0)?c0:(isZero(c1)?c1:null)};
  var metaP=Promise.all([tokenMeta(c0,account),tokenMeta(c1,account),
@@ -1344,8 +1346,8 @@ function updateQuote(){
  var price=currentPricePairedPerToken(S);
  $('lpPrice').textContent=fmtPrice(price)+' '+pm.symbol;
  $('lpPriceSub').textContent='per 1 '+tm.symbol;
- $('lpPoolType').textContent='Uniswap '+S.version.toUpperCase();
- $('lpPoolSub').textContent=short(S.poolAddress||S.poolId||'');
+ $('lpPoolType').textContent=S.clankerType==='clanker_tax'?'Clanker v5':S.clankerType==='clanker_v4'?'Clanker v4':S.clankerType==='clanker_v3_1'?'Clanker v3.1':'Clanker v3';
+ $('lpPoolSub').textContent='Uniswap '+S.version.toUpperCase()+' · '+short(S.poolAddress||S.poolId||'');
  var dynamicFee=S.version==='v4'&&S.fee===8388608;
  $('lpFee').textContent=dynamicFee?'Dynamic':S.fee===0?'0%':(S.fee/10000)+'%';
  $('lpFeeSub').textContent=dynamicFee?'Clanker hook':S.fee===0?'tax hook':'pool fee';
