@@ -86,9 +86,9 @@ hues — even up/down and warning states use blue shades.
   other assets supported. Non-custodial; no funds move through Splatter.
   Managed liquidity ("crew") is preview only until audited contracts
   exist — the crew only presets the LP range.
-- Our Token section (added 26 Dec 2026, EL): Splatter **$SPLAT**
+- Our Token section (added 26 Dec 2026, EL): Splatter Pools **$SPLAT**
   **IS LIVE** on Base via Clanker (launched 2 Jan 2027) with the blue
-  mascot logo, nav "Token" link, hero "$SPLAT · IS LIVE" button,
+  mascot logo, nav "Token" link, hero "Splatter Pools $SPLAT · IS LIVE" button,
   official contract address `0x6Aa2Ad6f4d030a3eb934998D1914ea132D59CcCc`
   (pair ETH, tax 2% buy / 2% sell), Copy CA + Trade on Clanker exact
   CA, beware imitations — only trust this CA.
