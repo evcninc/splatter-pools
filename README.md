@@ -87,11 +87,11 @@ hues — even up/down and warning states use blue shades.
   Managed liquidity ("crew") is preview only until audited contracts
   exist — the crew only presets the LP range.
 - Our Token section (added 26 Dec 2026, EL): Splatter **$SPLAT**
-  **Coming Soon** on Base with the blue mascot logo, nav "Token" link,
-  hero "$SPLAT · Coming Soon" button, honest copy — not launched yet,
-  no official contract address, beware imitations. Ticker $SPLAT
-  chosen by EL 26 Dec 2026; wire the real CA here only after EL
-  launches and confirms it.
+  **IS LIVE** on Base via Clanker (launched 2 Jan 2027) with the blue
+  mascot logo, nav "Token" link, hero "$SPLAT · IS LIVE" button,
+  official contract address `0x6Aa2Ad6f4d030a3eb934998D1914ea132D59CcCc`
+  (pair ETH, tax 2% buy / 2% sell), Copy CA + Trade on Clanker exact
+  CA, beware imitations — only trust this CA.
 
 - Professional polish (26 Dec 2026, EL): refined sticky header with text nav + primary
   Connect wallet, hero trust chips + mascot stat cards, stat cards with
